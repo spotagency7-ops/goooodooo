@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد جهاده 🎂</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Dancing+Script:wght@700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{
+  width:100%;min-height:100vh;
+  background:linear-gradient(150deg,#fce4ec 0%,#f8bbd0 40%,#e1bee7 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Tajawal',sans-serif;
+  overflow-x:hidden;position:relative;
+}
+.petals{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.petal{position:absolute;animation:fall linear infinite;opacity:.75;}
+@keyframes fall{0%{transform:translateY(-60px) rotate(0deg);opacity:.8;}100%{transform:translateY(110vh) rotate(400deg);opacity:0;}}
+.scene{
+  position:relative;z-index:10;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;padding:30px 16px;width:100%;max-width:360px;min-height:100vh;
+}
+.title-top{
+  font-family:'Dancing Script',cursive;
+  font-size:1.6rem;color:#be185d;text-align:center;
+  animation:fadeIn 1s ease forwards;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.envelope-wrapper{
+  position:relative;cursor:pointer;
+  transition:transform .2s ease;width:240px;height:165px;
+}
+.envelope-wrapper:hover{transform:scale(1.04);}
+.envelope-wrapper:active{transform:scale(.97);}
+.envelope{
+  width:240px;height:165px;
+  background:linear-gradient(180deg,#fff0f6,#ffe4f0);
+  border-radius:14px;border:2px solid #f9a8d4;position:relative;
+  box-shadow:0 10px 35px rgba(236,72,153,.22),0 3px 10px rgba(236,72,153,.12);
+  transition:all .4s ease;
+}
+.flap{
+  position:absolute;top:0;left:0;width:100%;height:76px;
+  background:linear-gradient(160deg,#fce7f3 60%,#fbcfe8 100%);
+  clip-path:polygon(0 0,50% 58%,100% 0);
+  border-radius:14px 14px 0 0;transform-origin:top center;
+  transition:transform .55s cubic-bezier(.4,2,.6,1);
+  border-top:2px solid #f9a8d4;border-left:2px solid #f9a8d4;border-right:2px solid #f9a8d4;z-index:3;
+}
+.envelope.open .flap{transform:rotateX(180deg);}
+.env-bottom{position:absolute;bottom:0;left:0;width:100%;height:82px;clip-path:polygon(0 100%,50% 28%,100% 100%);background:linear-gradient(180deg,#fce7f3,#fbcfe8);}
+.env-left{position:absolute;top:0;left:0;width:50%;height:100%;clip-path:polygon(0 0,0 100%,100% 100%);background:linear-gradient(135deg,#fce7f3,#f9a8d4);opacity:.45;}
+.env-right{position:absolute;top:0;right:0;width:50%;height:100%;clip-path:polygon(100% 0,0 100%,100% 100%);background:linear-gradient(225deg,#fce7f3,#f9a8d4);opacity:.45;}
+.seal{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:42px;height:42px;background:linear-gradient(135deg,#ec4899,#f472b6);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;box-shadow:0 3px 12px rgba(236,72,153,.45);z-index:5;transition:all .35s ease;
+}
+.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(0);}
+.letter-overlay{
+  display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(252,228,236,.85);backdrop-filter:blur(4px);
+  z-index:100;align-items:center;justify-content:center;
+  animation:overlayIn .4s ease forwards;
+}
+.letter-overlay.show{display:flex;}
+@keyframes overlayIn{from{opacity:0;}to{opacity:1;}}
+.letter-card{
+  background:#fffbfe;border-radius:20px;padding:28px 24px 22px;
+  border:2px solid #f9a8d4;box-shadow:0 8px 40px rgba(236,72,153,.25);
+  text-align:center;max-width:290px;width:88%;position:relative;
+  animation:cardIn .5s cubic-bezier(.4,2,.55,1) forwards;
+}
+@keyframes cardIn{from{opacity:0;transform:scale(.7);}to{opacity:1;transform:scale(1);}}
+.letter-name{font-family:'Dancing Script',cursive;font-size:1.5rem;color:#be185d;margin-bottom:10px;}
+.letter-body{font-size:0.88rem;color:#9d174d;line-height:1.9;direction:rtl;text-align:right;}
+.letter-deco{margin-top:12px;font-size:1.1rem;letter-spacing:4px;}
+.close-btn{
+  position:absolute;top:10px;left:14px;background:none;border:none;
+  font-size:1.1rem;cursor:pointer;color:#f9a8d4;transition:color .2s;
+}
+.close-btn:hover{color:#ec4899;}
+.music-bar{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.6);border:1.5px solid #f9a8d4;
+  border-radius:30px;padding:8px 18px;
+  opacity:0;transition:opacity .5s;cursor:pointer;user-select:none;
+}
+.music-bar.visible{opacity:1;}
+.music-bar span{font-size:.82rem;color:#be185d;font-family:'Tajawal',sans-serif;}
+.bars{display:flex;gap:3px;align-items:flex-end;height:18px;}
+.bar{width:4px;background:#ec4899;border-radius:2px;animation:bounce .7s ease-in-out infinite alternate;}
+.bar:nth-child(1){height:8px;animation-delay:0s;}
+.bar:nth-child(2){height:14px;animation-delay:.15s;}
+.bar:nth-child(3){height:10px;animation-delay:.3s;}
+.bar:nth-child(4){height:16px;animation-delay:.1s;}
+.bar:nth-child(5){height:7px;animation-delay:.25s;}
+@keyframes bounce{from{transform:scaleY(.5);}to{transform:scaleY(1.2);}}
+.bars.paused .bar{animation-play-state:paused;}
+.hint{font-size:0.85rem;color:#be185d;text-align:center;animation:pulse 2s ease-in-out infinite;transition:opacity .4s;}
+@keyframes pulse{0%,100%{opacity:.55;transform:scale(1);}50%{opacity:1;transform:scale(1.04);}}
+.hearts-burst{position:fixed;pointer-events:none;z-index:200;}
+.hp{position:absolute;opacity:0;animation:bh .95s ease-out forwards;}
+@keyframes bh{0%{opacity:1;transform:translate(0,0) scale(1);}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.2);}}
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+<div class="letter-overlay" id="letterOverlay">
+  <div class="letter-card">
+    <button class="close-btn" onclick="closeOverlay()">✕</button>
+    <div class="letter-name">يا جهاده 🌸</div>
+    <div class="letter-body">
+      والله إنتي أشطر وأجدع بنت شوفتها،
+      مجتهدة وصبورة ومفيش زي شطارتك،
+      أشطر بنوته والله في الدنيا 💕<br><br>
+      النهارده عيد ميلادك،
+      كل سنة وإنتي طيبة يارب 🎀<br><br>
+      ويبقى سنادي سنة سعيدة ومختلفة عليكي،
+      وتبقى من أحسن السنين في حياتك يارب 🌷✨
+    </div>
+    <div class="letter-deco">🌸💕🎂💕🌸</div>
+  </div>
+</div>
+<div class="scene">
+  <div class="title-top">🎂 Happy Birthday 🎂</div>
+  <div class="envelope-wrapper" onclick="openEnv()" id="wrap">
+    <div class="envelope" id="env">
+      <div class="flap"></div>
+      <div class="env-left"></div>
+      <div class="env-right"></div>
+      <div class="env-bottom"></div>
+      <div class="seal">💗</div>
+    </div>
+  </div>
+  <div class="hint" id="hint">💌 اضغطي عشان تفتحي الرسالة 💌</div>
+  <div class="music-bar" id="musicBar" onclick="toggleMusic()">
+    <div class="bars" id="bars">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div>
+    </div>
+    <span id="musicLabel">🎵 عيد ميلاد سعيد</span>
+  </div>
+</div>
+<script>
+const petalsEl=document.getElementById('petals');
+const em=['🌸','🌺','🌼','💮','🌹','🎀','💕'];
+for(let i=0;i<20;i++){
+  const p=document.createElement('div');p.className='petal';
+  p.textContent=em[Math.floor(Math.random()*em.length)];
+  p.style.left=Math.random()*100+'%';
+  p.style.fontSize=(1+Math.random()*.8)+'rem';
+  p.style.animationDuration=(5+Math.random()*8)+'s';
+  p.style.animationDelay=(Math.random()*7)+'s';
+  petalsEl.appendChild(p);
+}
+const notes={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25};
+const song=[
+  [notes.C4,.3],[notes.C4,.15],[notes.D4,.45],[notes.C4,.45],[notes.F4,.45],[notes.E4,.9],
+  [notes.C4,.3],[notes.C4,.15],[notes.D4,.45],[notes.C4,.45],[notes.G4,.45],[notes.F4,.9],
+  [notes.C4,.3],[notes.C4,.15],[notes.C5,.45],[notes.A4,.45],[notes.F4,.45],[notes.E4,.45],[notes.D4,.9],
+  [notes.B4,.3],[notes.B4,.15],[notes.A4,.45],[notes.F4,.45],[notes.G4,.45],[notes.F4,1.1]
+];
+let audioCtx=null,isPlaying=false,songNodes=[],stopTimer=null;
+function playSong(){
+  if(audioCtx)audioCtx.close();
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  songNodes=[];let t=audioCtx.currentTime+.05;
+  for(let rep=0;rep<2;rep++){
+    song.forEach(([freq,dur])=>{
+      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.connect(gain);gain.connect(audioCtx.destination);
+      osc.type='sine';osc.frequency.setValueAtTime(freq,t);
+      gain.gain.setValueAtTime(0,t);
+      gain.gain.linearRampToValueAtTime(.35,t+.02);
+      gain.gain.setValueAtTime(.35,t+dur-.05);
+      gain.gain.linearRampToValueAtTime(0,t+dur);
+      osc.start(t);osc.stop(t+dur);songNodes.push(osc);t+=dur;
+    });t+=.3;
+  }
+  isPlaying=true;
+  document.getElementById('bars').classList.remove('paused');
+  document.getElementById('musicLabel').textContent='🎵 عيد ميلاد سعيد';
+  if(stopTimer)clearTimeout(stopTimer);
+  stopTimer=setTimeout(()=>{
+    isPlaying=false;
+    document.getElementById('bars').classList.add('paused');
+    document.getElementById('musicLabel').textContent='▶ اضغطي للتشغيل';
+  },(t-audioCtx.currentTime)*1000);
+}
+function toggleMusic(){
+  if(!isPlaying){playSong();}
+  else{
+    songNodes.forEach(n=>{try{n.stop();}catch(e){}});
+    isPlaying=false;
+    document.getElementById('bars').classList.add('paused');
+    document.getElementById('musicLabel').textContent='▶ اضغطي للتشغيل';
+  }
+}
+let opened=false;
+function openEnv(){
+  if(opened)return;
+  opened=true;
+  document.getElementById('env').classList.add('open');
+  document.getElementById('hint').style.opacity='0';
+  document.getElementById('musicBar').classList.add('visible');
+  burst();
+  setTimeout(()=>document.getElementById('letterOverlay').classList.add('show'),500);
+  setTimeout(()=>playSong(),600);
+}
+function closeOverlay(){
+  document.getElementById('letterOverlay').classList.remove('show');
+}
+function burst(){
+  const wrap=document.getElementById('wrap');
+  const r=wrap.getBoundingClientRect();
+  const b=document.createElement('div');b.className='hearts-burst';
+  b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top+r.height/2)+'px';
+  document.body.appendChild(b);
+  const hh=['💕','💗','💓','🌸','✨','💖','🎀','🎂'];
+  for(let i=0;i<14;i++){
+    const h=document.createElement('div');h.className='hp';
+    const a=(i/14)*360,d=65+Math.random()*55;
+    h.style.setProperty('--tx',Math.cos(a*Math.PI/180)*d+'px');
+    h.style.setProperty('--ty',Math.sin(a*Math.PI/180)*d+'px');
+    h.style.animationDelay=(Math.random()*.25)+'s';
+    h.textContent=hh[Math.floor(Math.random()*hh.length)];
+    h.style.fontSize=(1+Math.random()*.5)+'rem';
+    b.appendChild(h);
+  }
+  setTimeout(()=>b.remove(),1400);
+}
+</script>
+</body>
+</html>
